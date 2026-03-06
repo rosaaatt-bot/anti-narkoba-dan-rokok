@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Say NO to Drugs & Smoking — SMA Methodist Lubuk Pakam</title>
+<style>
+/* ============================================================
+   COMBINED STYLESHEET — User + Admin
+   Say NO to Drugs & Smoking
+============================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#e74c3c;--dark-red:#c0392b;--orange:#e67e22;--dark-orange:#d35400;
+  --yellow:#f39c12;--green:#27ae60;--light-green:#2ecc71;--purple:#9b59b6;
+  --grad:linear-gradient(135deg,#e74c3c,#e67e22);
+  --grad-full:linear-gradient(135deg,#e74c3c 0%,#c0392b 25%,#e67e22 50%,#d35400 75%,#c0392b 100%);
+  --sidebar:#0f3460;--card-shadow:0 8px 25px rgba(0,0,0,.12);
+}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;color:#333;overflow-x:hidden}
+
+/* ── Animations ── */
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes rainbowSlide{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+@keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes glow{from{text-shadow:0 0 20px rgba(255,255,255,.5),3px 3px 6px rgba(0,0,0,.3)}to{text-shadow:0 0 30px rgba(255,255,255,.8),0 0 40px rgba(255,193,7,.6),3px 3px 6px rgba(0,0,0,.3)}}
+@keyframes iconPulse{0%,100%{transform:scale(1);box-shadow:0 5px 20px rgba(231,76,60,.3)}50%{transform:scale(1.1);box-shadow:0 8px 30px rgba(231,76,60,.5)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes posterGlow1{from{box-shadow:0 10px 30px rgba(231,76,60,.5)}to{box-shadow:0 10px 40px rgba(192,57,43,.8),0 0 50px rgba(231,76,60,.3)}}
+@keyframes posterGlow2{from{box-shadow:0 10px 30px rgba(230,126,34,.5)}to{box-shadow:0 10px 40px rgba(211,84,0,.8),0 0 50px rgba(230,126,34,.3)}}
+@keyframes posterGlow3{from{box-shadow:0 10px 30px rgba(155,89,182,.5)}to{box-shadow:0 10px 40px rgba(142,68,173,.8),0 0 50px rgba(155,89,182,.3)}}
+@keyframes posterGlow4{from{box-shadow:0 10px 30px rgba(39,174,96,.5)}to{box-shadow:0 10px 40px rgba(34,153,84,.8),0 0 50px rgba(39,174,96,.3)}}
+@keyframes iconBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-15px) scale(1.1)}}
+@keyframes campaignBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.05)}}
+@keyframes statFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes avatarPulse{0%,100%{transform:scale(1);box-shadow:0 6px 15px rgba(231,76,60,.4)}50%{transform:scale(1.1);box-shadow:0 8px 20px rgba(231,76,60,.6)}}
+@keyframes gateOut{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05);pointer-events:none}}
+@keyframes titleGlow{from{text-shadow:0 0 20px rgba(0,0,0,.5),3px 3px 6px rgba(0,0,0,.3)}to{text-shadow:0 0 30px rgba(255,255,255,.6),0 0 40px rgba(255,255,255,.4),3px 3px 6px rgba(0,0,0,.3)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes statRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes buttonGradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* ══════════════════ LOGIN GATE ══════════════════ */
+#login-gate{
+  position:fixed;inset:0;
+  background:linear-gradient(135deg,#1a0000 0%,#3d0000 30%,#1a0d00 60%,#200000 100%);
+  background-size:400% 400%;animation:gradientShift 15s ease infinite;
+  display:flex;align-items:center;justify-content:center;z-index:9999;overflow-y:auto
+}
+#login-gate.fade-out{animation:gateOut .6s ease forwards}
+.gate-card{background:white;border-radius:24px;padding:2.5rem;width:90%;max-width:460px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:slideUp .5s ease}
+.gate-logo{text-align:center;font-size:4rem;margin-bottom:.5rem}
+.gate-title{text-align:center;font-size:1.9rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.3rem}
+.gate-subtitle{text-align:center;color:#aaa;font-size:.88rem;margin-bottom:1.8rem}
+.gate-tabs{display:flex;background:#f5f5f5;border-radius:12px;padding:4px;margin-bottom:1.8rem}
+.gate-tab{flex:1;padding:.6rem;border:none;background:transparent;border-radius:9px;font-weight:700;font-size:.95rem;cursor:pointer;color:#aaa;transition:all .3s;font-family:inherit}
+.gate-tab.active{background:white;color:var(--red);box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.gate-form{display:none}.gate-form.active{display:block}
+.gate-group{margin-bottom:1.1rem}
+.gate-group label{display:block;font-weight:600;color:#555;margin-bottom:.4rem;font-size:.88rem}
+.gate-group input,.gate-group select{width:100%;padding:.85rem 1rem;border:2px solid #eee;border-radius:10px;font-size:.97rem;font-family:inherit;outline:none;transition:all .3s;background:#fafafa;color:#333}
+.gate-group input:focus,.gate-group select:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(231,76,60,.1);background:white}
+.gate-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.gate-btn{width:100%;padding:1rem;background:var(--grad);color:white;border:none;border-radius:12px;font-size:1.05rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .3s;box-shadow:0 6px 20px rgba(231,76,60,.4);margin-top:.5rem}
+.gate-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(231,76,60,.55)}
+.gate-footer{text-align:center;margin-top:1.2rem;font-size:.87rem;color:#bbb}
+.gate-skip{text-align:center;margin-top:1rem}
+.gate-skip a{color:#ccc;font-size:.82rem;cursor:pointer;text-decoration:underline;transition:color .2s}
+.gate-skip a:hover{color:var(--red)}
+.gate-error{background:#fff0f0;border:1px solid #ffcccc;border-radius:8px;color:var(--red);padding:.7rem 1rem;font-size:.87rem;margin-bottom:1rem;display:none}
+.gate-error.show{display:block}
+.gate-success-badge{background:linear-gradient(135deg,#28a745,#20c997);color:white;border-radius:10px;padding:.7rem 1rem;font-size:.87rem;text-align:center;margin-bottom:1rem;display:none}
+.gate-success-badge.show{display:block}
+.pw-wrapper{position:relative}
+.pw-toggle{position:absolute;right:.8rem;top:50%;transform:translateY(-50%);cursor:pointer;font-size:1.1rem;color:#bbb;user-select:none}
+
+/* ══════════════════ MAIN SITE ══════════════════ */
+#main-content{display:none}
+
+/* Header */
+header{background:var(--grad-full);background-size:400% 400%;animation:gradientShift 15s ease infinite;color:white;padding:2rem 0;box-shadow:0 4px 20px rgba(231,76,60,.5);position:relative;overflow:hidden}
+header::before{content:'🚭';position:absolute;font-size:15rem;opacity:.15;top:-3rem;right:-3rem;animation:rotate 20s linear infinite,float 4s ease-in-out infinite}
+header::after{content:'⚠️';position:absolute;font-size:12rem;opacity:.15;bottom:-2rem;left:-2rem;animation:pulse 3s ease-in-out infinite,wiggle 2s ease-in-out infinite}
+.header-content{max-width:1200px;margin:0 auto;padding:0 20px;text-align:center;position:relative;z-index:1}
+.header-content h1{font-size:2.8rem;margin-bottom:.5rem;text-shadow:0 0 20px rgba(255,255,255,.5),3px 3px 6px rgba(0,0,0,.3);animation:fadeInDown 1s ease,glow 2s ease-in-out infinite alternate}
+.header-content p{font-size:1.2rem;opacity:.95;animation:fadeInUp 1s ease .3s both}
+
+/* Nav */
+nav{background:linear-gradient(90deg,#e74c3c 0%,#e67e22 20%,#f39c12 40%,#d35400 60%,#c0392b 80%,#e74c3c 100%);background-size:200% 100%;animation:rainbowSlide 10s linear infinite;padding:1rem 0;position:sticky;top:0;z-index:100;box-shadow:0 3px 15px rgba(231,76,60,.4)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem}
+nav a{color:white;text-decoration:none;font-weight:600;transition:all .3s;padding:.4rem .9rem;display:block;border-radius:25px;position:relative;overflow:hidden;font-size:.9rem}
+nav a::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:left .5s}
+nav a:hover::before{left:100%}
+nav a:hover{background:rgba(255,255,255,.25);transform:translateY(-3px) scale(1.1);box-shadow:0 5px 15px rgba(0,0,0,.2)}
+.nav-auth{display:flex;gap:.5rem;align-items:center}
+.btn-nav{padding:.4rem 1.1rem;border-radius:20px;font-weight:700;font-size:.85rem;cursor:pointer;border:2px solid white;transition:all .3s;text-decoration:none;font-family:inherit}
+.btn-nav-login{background:transparent;color:white}.btn-nav-login:hover{background:rgba(255,255,255,.2)}
+.btn-nav-register{background:white;color:var(--red)}.btn-nav-register:hover{background:#ffe5e5;transform:translateY(-2px)}
+.btn-nav-user{background:rgba(255,255,255,.15);color:white;cursor:pointer}
+.btn-nav-logout{background:rgba(0,0,0,.2);color:white}.btn-nav-logout:hover{background:rgba(0,0,0,.4)}
+.btn-nav-admin{background:#f39c12;color:white;border-color:#f39c12}.btn-nav-admin:hover{background:#e67e22}
+
+/* Layout */
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+section{padding:3rem 0}
+
+/* Section Title */
+.section-title{text-align:center;font-size:2.2rem;background:linear-gradient(135deg,#e74c3c 0%,#e67e22 25%,#f39c12 50%,#d35400 75%,#c0392b 100%);background-size:200% 200%;animation:gradientShift 8s ease infinite;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:2rem;position:relative;padding-bottom:1rem;font-weight:bold;filter:drop-shadow(2px 2px 4px rgba(0,0,0,.1))}
+.section-title::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:120px;height:5px;background:linear-gradient(90deg,#e74c3c,#e67e22,#f39c12,#d35400,#c0392b);background-size:200% 100%;animation:rainbowSlide 3s linear infinite;border-radius:3px;box-shadow:0 2px 10px rgba(231,76,60,.5)}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#e74c3c 0%,#c0392b 20%,#e67e22 40%,#d35400 60%,#c0392b 80%,#e74c3c 100%);background-size:400% 400%;animation:gradientShift 15s ease infinite;color:white;padding:5rem 0;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'🚭🚫⚠️💊🔥';position:absolute;font-size:8rem;opacity:.1;top:10%;right:5%;animation:float 6s ease-in-out infinite,rotate 30s linear infinite;letter-spacing:2rem}
+.hero::after{content:'💔❌🆘⛔🚨';position:absolute;font-size:7rem;opacity:.1;bottom:10%;left:5%;animation:float 8s ease-in-out infinite reverse,rotate 25s linear infinite reverse;letter-spacing:2rem}
+.hero-content{max-width:800px;margin:0 auto;position:relative;z-index:1}
+.hero h2{font-size:2.8rem;margin-bottom:1rem;text-shadow:0 0 20px rgba(255,255,255,.3),3px 3px 6px rgba(0,0,0,.4);animation:fadeInDown 1s ease,glow 2s ease-in-out infinite alternate}
+.hero p{font-size:1.3rem;margin-bottom:2rem;animation:fadeInUp 1s ease .3s both;text-shadow:2px 2px 4px rgba(0,0,0,.3)}
+.btn{display:inline-block;padding:1.2rem 2.5rem;background:linear-gradient(135deg,#27ae60 0%,#2ecc71 50%,#27ae60 100%);background-size:200% 100%;animation:buttonGradient 3s ease infinite;color:white;text-decoration:none;border-radius:50px;transition:all .3s;font-weight:700;font-size:1.1rem;border:none;box-shadow:0 6px 20px rgba(39,174,96,.5);cursor:pointer}
+.btn:hover{transform:translateY(-5px) scale(1.05);box-shadow:0 10px 30px rgba(39,174,96,.7)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin:3rem 0}
+.stat-card{text-align:center;padding:2.5rem;background:linear-gradient(135deg,#fff,#f8f9fa);border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.12);transition:all .4s cubic-bezier(.175,.885,.32,1.275);border-top:5px solid transparent;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.3) 0%,transparent 70%);animation:statRotate 10s linear infinite}
+.stat-card:nth-child(1){border-top-color:#e74c3c;animation:statFloat 3s ease-in-out infinite}
+.stat-card:nth-child(2){border-top-color:#e67e22;animation:statFloat 3s ease-in-out .5s infinite}
+.stat-card:nth-child(3){border-top-color:#f39c12;animation:statFloat 3s ease-in-out 1s infinite}
+.stat-card:nth-child(4){border-top-color:#9b59b6;animation:statFloat 3s ease-in-out 1.5s infinite}
+.stat-card:hover{transform:translateY(-12px) scale(1.08);box-shadow:0 15px 40px rgba(0,0,0,.2)}
+.stat-number{font-size:3.5rem;font-weight:bold;background:linear-gradient(135deg,#e74c3c,#e67e22,#f39c12);background-size:200% 200%;animation:gradientShift 5s ease infinite;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(2px 2px 4px rgba(0,0,0,.1))}
+.stat-label{color:#666;margin-top:.5rem;font-weight:500}
+
+/* Warning */
+.warning-box{background:linear-gradient(135deg,#fff3cd 0%,#fff5db 100%);border-left:6px solid #ffc107;border-radius:10px;padding:1.5rem;margin:2rem 0;box-shadow:0 5px 15px rgba(255,193,7,.2)}
+.warning-box h4{color:#856404;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+.warning-box p{color:#856404}
+
+/* Danger Cards */
+.danger-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;margin-top:2rem}
+.danger-card{background:white;border-radius:20px;padding:2rem;box-shadow:0 10px 30px rgba(0,0,0,.15);transition:all .4s cubic-bezier(.175,.885,.32,1.275);position:relative;overflow:hidden}
+.danger-card::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#e74c3c,#e67e22);animation:rainbowSlide 3s linear infinite}
+.danger-card:hover{transform:translateY(-10px) scale(1.03) rotate(1deg);box-shadow:0 15px 40px rgba(0,0,0,.2)}
+.danger-icon{font-size:4rem;display:flex;align-items:center;justify-content:center;width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#ffebee,#ffcdd2);box-shadow:0 5px 20px rgba(231,76,60,.3);animation:iconPulse 2s ease-in-out infinite;margin-bottom:1rem}
+.danger-card h3{background:linear-gradient(135deg,#dc3545,#fd7e14);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem;font-size:1.5rem;font-weight:bold}
+
+/* Posters */
+.poster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;margin-top:2rem}
+.poster-card{border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2);transition:all .4s cubic-bezier(.175,.885,.32,1.275);aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.5rem;color:white;text-align:center;position:relative}
+.poster-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.1) 0%,transparent 60%);opacity:0;transition:opacity .3s}
+.poster-card:hover::before{opacity:1}
+.poster-card:hover{transform:scale(1.08) rotateY(5deg) rotateX(-5deg);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.poster-1{background:linear-gradient(135deg,#e74c3c 0%,#c0392b 50%,#8e0000 100%);animation:posterGlow1 3s ease-in-out infinite alternate}
+.poster-2{background:linear-gradient(135deg,#e67e22 0%,#d35400 50%,#a04000 100%);animation:posterGlow2 3s ease-in-out infinite alternate}
+.poster-3{background:linear-gradient(135deg,#9b59b6 0%,#8e44ad 50%,#5b2c6f 100%);animation:posterGlow3 3s ease-in-out infinite alternate}
+.poster-4{background:linear-gradient(135deg,#27ae60 0%,#229954 50%,#196f3d 100%);animation:posterGlow4 3s ease-in-out infinite alternate}
+.poster-icon{font-size:6rem;margin-bottom:1.5rem;filter:drop-shadow(0 8px 15px rgba(0,0,0,.4));animation:iconBounce 2s ease-in-out infinite}
+.poster-title{font-size:2.3rem;font-weight:bold;margin-bottom:1.5rem;text-shadow:0 0 20px rgba(0,0,0,.5),3px 3px 6px rgba(0,0,0,.3);animation:titleGlow 2s ease-in-out infinite alternate}
+.poster-text{font-size:1.2rem;line-height:2;text-shadow:2px 2px 4px rgba(0,0,0,.3);font-weight:500}
+
+/* Story Cards */
+.story-card{background:white;border-radius:20px;padding:2.5rem;margin-bottom:2rem;box-shadow:0 10px 30px rgba(0,0,0,.12);border-left:8px solid;transition:all .4s ease;position:relative;overflow:hidden}
+.story-card:nth-child(1){border-left-color:#e74c3c;animation:cardFloat 3s ease-in-out infinite}
+.story-card:nth-child(2){border-left-color:#e67e22;animation:cardFloat 3s ease-in-out .5s infinite}
+.story-card:nth-child(3){border-left-color:#9b59b6;animation:cardFloat 3s ease-in-out 1s infinite}
+.story-card:hover{transform:translateX(15px) scale(1.02);box-shadow:0 15px 40px rgba(0,0,0,.2)}
+.story-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.story-avatar{width:70px;height:70px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:white;box-shadow:0 6px 15px rgba(231,76,60,.4);animation:avatarPulse 2s ease-in-out infinite;flex-shrink:0}
+.story-info h4{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:1.4rem;margin-bottom:.3rem;font-weight:bold}
+.story-info p{color:#666;font-size:.9rem}
+.story-content{color:#555;line-height:1.8;font-style:italic}
+
+/* Causes */
+.causes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-top:2rem}
+.cause-card{background:linear-gradient(135deg,#fff5f5 0%,#ffe5e5 100%);border-radius:15px;padding:2rem;border-left:6px solid;border-image:linear-gradient(135deg,#dc3545,#fd7e14) 1;transition:all .3s;box-shadow:0 5px 15px rgba(0,0,0,.08)}
+.cause-card:hover{background:white;box-shadow:0 10px 25px rgba(220,53,69,.2);transform:translateY(-5px)}
+.cause-card h4{background:linear-gradient(135deg,#dc3545,#fd7e14);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem;font-size:1.3rem;display:flex;align-items:center;gap:.5rem;font-weight:bold}
+.cause-number{background:linear-gradient(135deg,#dc3545,#fd7e14);color:white;width:35px;height:35px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:bold;box-shadow:0 3px 10px rgba(220,53,69,.3);flex-shrink:0}
+
+/* Campaign */
+.campaign-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;margin-top:2rem}
+.campaign-card{background:white;border-radius:20px;padding:2rem;box-shadow:0 10px 25px rgba(0,0,0,.12);transition:all .4s cubic-bezier(.175,.885,.32,1.275);position:relative;overflow:hidden}
+.campaign-card::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;animation:rainbowSlide 3s linear infinite}
+.campaign-card:nth-child(1)::before{background:linear-gradient(90deg,#27ae60,#2ecc71,#27ae60);background-size:200% 100%}
+.campaign-card:nth-child(2)::before{background:linear-gradient(90deg,#3498db,#5dade2,#3498db);background-size:200% 100%}
+.campaign-card:nth-child(3)::before{background:linear-gradient(90deg,#f39c12,#f1c40f,#f39c12);background-size:200% 100%}
+.campaign-card:nth-child(4)::before{background:linear-gradient(90deg,#1abc9c,#16a085,#1abc9c);background-size:200% 100%}
+.campaign-card:nth-child(5)::before{background:linear-gradient(90deg,#e91e63,#ad1457,#e91e63);background-size:200% 100%}
+.campaign-card:nth-child(6)::before{background:linear-gradient(90deg,#9b59b6,#8e44ad,#9b59b6);background-size:200% 100%}
+.campaign-card:nth-child(7)::before{background:linear-gradient(90deg,#34495e,#2c3e50,#34495e);background-size:200% 100%}
+.campaign-card:nth-child(8)::before{background:linear-gradient(90deg,#16a085,#1abc9c,#16a085);background-size:200% 100%}
+.campaign-card:hover{transform:translateY(-12px) scale(1.05) rotate(-2deg);box-shadow:0 15px 35px rgba(0,0,0,.18)}
+.campaign-icon{font-size:4rem;display:flex;align-items:center;justify-content:center;width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#d4edda,#c3e6cb);box-shadow:0 6px 20px rgba(39,174,96,.3);animation:campaignBounce 2s ease-in-out infinite;margin-bottom:1.5rem}
+.campaign-card h3{background:linear-gradient(135deg,#28a745,#20c997);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem;font-size:1.5rem;font-weight:bold}
+
+/* Quote */
+.quote-box{background:white;border-radius:15px;padding:2rem;margin:2rem 0;box-shadow:0 8px 25px rgba(0,0,0,.1);text-align:center;border:3px solid #28a745}
+.quote-box blockquote{font-size:1.5rem;font-style:italic;color:#555;margin-bottom:1rem;line-height:1.8}
+.quote-box cite{color:#28a745;font-weight:bold;font-size:1.1rem}
+
+/* Pengaduan Section */
+#pengaduan-section{background:linear-gradient(135deg,#fff5f5,#ffe5e5);border-radius:20px;padding:3rem;margin:2rem 0}
+.pengaduan-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-bottom:2rem}
+.pengaduan-info-card{background:white;border-radius:15px;padding:1.5rem;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,.08);transition:all .3s}
+.pengaduan-info-card:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,.15)}
+.pengaduan-info-card .icon{font-size:2.5rem;margin-bottom:.8rem}
+.pengaduan-info-card h4{color:#333;margin-bottom:.5rem}
+.pengaduan-info-card p{color:#666;font-size:.9rem}
+
+/* User Dashboard */
+#user-dashboard{display:none;background:linear-gradient(135deg,#fff5f5,#ffe5e5);border-radius:20px;padding:2rem;margin:2rem 0}
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
+.dash-header h3{font-size:1.5rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:bold}
+.dash-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-bottom:1.5rem}
+.dash-stat{background:white;border-radius:15px;padding:1.2rem;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,.08)}
+.dash-stat .ds-num{font-size:2.5rem;font-weight:bold;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.dash-stat .ds-lbl{color:#666;font-size:.85rem}
+.complaint-list{display:flex;flex-direction:column;gap:1rem}
+.complaint-item{background:white;border-radius:12px;padding:1.2rem;box-shadow:0 4px 12px rgba(0,0,0,.08);display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.ci-info h5{font-size:1rem;color:#333;margin-bottom:.3rem}
+.ci-info p{font-size:.85rem;color:#888}
+.ci-meta{font-size:.8rem;color:#aaa;margin-top:.3rem}
+.empty-state{text-align:center;padding:2rem;color:#aaa}
+.empty-state .es-icon{font-size:3rem;margin-bottom:.8rem}
+
+/* Badges */
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:700}
+.badge-baru{background:#fff3cd;color:#856404}
+.badge-diproses{background:#cce5ff;color:#004085}
+.badge-selesai{background:#d4edda;color:#155724}
+.badge-admin{background:#f3e5f5;color:#7b1fa2}
+.badge-user{background:#e3f2fd;color:#1565c0}
+
+/* Modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9998;align-items:center;justify-content:center;backdrop-filter:blur(5px)}
+.modal-overlay.active{display:flex;animation:fadeIn .3s ease}
+.modal-box{background:white;border-radius:20px;padding:2.5rem;width:90%;max-width:480px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:slideUp .3s ease;max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:1rem;right:1.2rem;font-size:1.8rem;cursor:pointer;color:#999;transition:color .2s;background:none;border:none;line-height:1}
+.modal-close:hover{color:var(--red)}
+.modal-title{font-size:1.8rem;font-weight:bold;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.3rem}
+.modal-subtitle{color:#888;margin-bottom:1.8rem;font-size:.95rem}
+.modal-icon{font-size:3rem;margin-bottom:.8rem}
+.modal-switch{text-align:center;margin-top:1.2rem;font-size:.9rem;color:#888}
+.modal-switch a{color:var(--red);font-weight:600;cursor:pointer;text-decoration:none}
+.modal-switch a:hover{text-decoration:underline}
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block;font-weight:600;color:#555;margin-bottom:.4rem;font-size:.9rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:.85rem 1rem;border:2px solid #e0e0e0;border-radius:10px;font-size:1rem;font-family:inherit;transition:all .3s;outline:none;color:#333;background:#fafafa}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(231,76,60,.12);background:white}
+.form-group textarea{min-height:110px;resize:vertical}
+.btn-form{width:100%;padding:1rem;background:var(--grad);color:white;border:none;border-radius:12px;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .3s;margin-top:.5rem;box-shadow:0 5px 15px rgba(231,76,60,.35);font-family:inherit}
+.btn-form:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(231,76,60,.5)}
+.label-badge{background:#e0e0e0;color:#666;font-size:.75rem;padding:2px 8px;border-radius:20px;font-weight:600;margin-left:.3rem}
+.star{color:var(--red)}
+
+/* Toast */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:#28a745;color:white;padding:1rem 2rem;border-radius:50px;font-weight:600;font-size:1rem;box-shadow:0 5px 20px rgba(40,167,69,.4);z-index:99999;transition:transform .4s ease;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.error{background:#e74c3c;box-shadow:0 5px 20px rgba(231,76,60,.4)}
+
+/* Footer */
+footer{background:var(--grad-full);background-size:400% 400%;animation:gradientShift 15s ease infinite;color:white;text-align:center;padding:2.5rem 0;margin-top:3rem;box-shadow:0 -6px 25px rgba(231,76,60,.4);position:relative;overflow:hidden}
+footer::before{content:'💚✨🌟';position:absolute;font-size:10rem;opacity:.08;top:50%;left:50%;transform:translate(-50%,-50%);animation:float 6s ease-in-out infinite}
+footer p{position:relative;z-index:1}
+
+/* ══════════════════ ADMIN PANEL ══════════════════ */
+#admin-panel-overlay{display:none;position:fixed;inset:0;z-index:5000;background:#f0f2f5;overflow-y:auto}
+.admin-wrap{display:flex;min-height:100vh}
+
+/* Admin Sidebar */
+.sidebar{width:260px;background:var(--sidebar);color:white;display:flex;flex-direction:column;min-height:100vh;position:fixed;left:0;top:0;bottom:0;z-index:5100;transition:transform .3s}
+.sidebar-header{padding:1.5rem;background:rgba(0,0,0,.2);border-bottom:1px solid rgba(255,255,255,.1)}
+.sidebar-logo{font-size:2rem;margin-bottom:.3rem}
+.sidebar-title{font-size:1.1rem;font-weight:800;background:linear-gradient(135deg,#e74c3c,#f39c12);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sidebar-sub{font-size:.75rem;color:rgba(255,255,255,.5);margin-top:.2rem}
+.sidebar-nav{flex:1;padding:1rem 0;overflow-y:auto}
+.nav-section-adm{padding:.5rem 1rem .3rem;font-size:.7rem;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px}
+.nav-item-adm{display:flex;align-items:center;gap:.8rem;padding:.8rem 1.2rem;cursor:pointer;transition:all .2s;border-left:3px solid transparent;font-size:.9rem;color:rgba(255,255,255,.7)}
+.nav-item-adm:hover{background:rgba(255,255,255,.08);color:white;border-left-color:var(--orange)}
+.nav-item-adm.active{background:rgba(233,69,96,.15);color:white;border-left-color:#e94560}
+.nav-item-adm .ni-icon{font-size:1.2rem;width:24px;text-align:center}
+.nav-badge-adm{margin-left:auto;background:#e94560;color:white;font-size:.72rem;padding:2px 7px;border-radius:20px;font-weight:700}
+.sidebar-footer{padding:1rem 1.2rem;border-top:1px solid rgba(255,255,255,.1)}
+.admin-avatar-bar{display:flex;align-items:center;gap:.8rem}
+.av-circle{width:38px;height:38px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.av-info .av-name{font-size:.9rem;font-weight:600;color:white}
+.av-info .av-role{font-size:.75rem;color:rgba(255,255,255,.5)}
+.logout-btn-adm{display:block;width:100%;margin-top:.8rem;padding:.6rem;background:rgba(233,69,96,.2);color:#e94560;border:1px solid rgba(233,69,96,.3);border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;text-align:center}
+.logout-btn-adm:hover{background:rgba(233,69,96,.4)}
+
+/* Admin Main */
+.admin-main-area{flex:1;margin-left:260px;padding:2rem;min-height:100vh}
+.topbar-adm{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+.topbar-adm h2{font-size:1.5rem;font-weight:700;color:#333}
+.topbar-right-adm{display:flex;align-items:center;gap:1rem}
+.search-box-adm{position:relative}
+.search-box-adm input{padding:.5rem 1rem .5rem 2.2rem;border:2px solid #e0e0e0;border-radius:20px;font-size:.9rem;outline:none;transition:all .3s;font-family:inherit;width:200px}
+.search-box-adm input:focus{border-color:var(--red)}
+.search-icon-adm{position:absolute;left:.7rem;top:50%;transform:translateY(-50%);font-size:.9rem;color:#aaa}
+.adm-page{display:none;animation:fadeIn .3s ease}
+.adm-page.active{display:block}
+
+/* Admin Summary Cards */
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-bottom:2rem}
+.sum-card{background:white;border-radius:16px;padding:1.5rem;box-shadow:var(--card-shadow);display:flex;align-items:center;gap:1rem;transition:all .3s;border-left:5px solid}
+.sum-card:hover{transform:translateY(-4px);box-shadow:0 12px 35px rgba(0,0,0,.15)}
+.sum-card:nth-child(1){border-left-color:#e74c3c}.sum-card:nth-child(2){border-left-color:#e67e22}
+.sum-card:nth-child(3){border-left-color:#27ae60}.sum-card:nth-child(4){border-left-color:#9b59b6}
+.sum-icon{font-size:2.5rem;width:55px;height:55px;border-radius:15px;display:flex;align-items:center;justify-content:center}
+.sum-card:nth-child(1) .sum-icon{background:#fff0ef}.sum-card:nth-child(2) .sum-icon{background:#fff4e6}
+.sum-card:nth-child(3) .sum-icon{background:#eafaf1}.sum-card:nth-child(4) .sum-icon{background:#f5eef8}
+.sum-info .sum-num{font-size:2rem;font-weight:800;color:#333;line-height:1}
+.sum-info .sum-lbl{color:#888;font-size:.85rem;margin-top:.3rem}
+
+/* Admin Section Cards */
+.section-card-adm{background:white;border-radius:16px;padding:1.5rem;box-shadow:var(--card-shadow);margin-bottom:1.5rem}
+.sc-header-adm{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:.8rem}
+.sc-title-adm{font-size:1.1rem;font-weight:700;color:#333}
+
+/* Admin Buttons */
+.btn-primary{padding:.5rem 1.2rem;background:var(--grad);color:white;border:none;border-radius:8px;font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(231,76,60,.4)}
+.btn-secondary-adm{padding:.5rem 1.2rem;background:#f0f2f5;color:#555;border:2px solid #e0e0e0;border-radius:8px;font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-secondary-adm:hover{background:#e8e8e8}
+.btn-danger-adm{padding:.4rem .9rem;background:#fff0ef;color:var(--red);border:1px solid #ffcccc;border-radius:6px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-danger-adm:hover{background:var(--red);color:white}
+.btn-success-adm{padding:.4rem .9rem;background:#eafaf1;color:#27ae60;border:1px solid #a9dfbf;border-radius:6px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-success-adm:hover{background:#27ae60;color:white}
+.btn-warning-adm{padding:.4rem .9rem;background:#fff8e1;color:#e67e22;border:1px solid #f9e4b7;border-radius:6px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-warning-adm:hover{background:#e67e22;color:white}
+.btn-info-adm{padding:.4rem .9rem;background:#e8f4fd;color:#2980b9;border:1px solid #aed6f1;border-radius:6px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-info-adm:hover{background:#2980b9;color:white}
+.btn-sm{padding:.3rem .7rem;font-size:.8rem}
+
+/* Admin Tables */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+thead tr{background:linear-gradient(135deg,#f8f9fa,#e9ecef)}
+th{padding:.9rem 1rem;text-align:left;font-weight:700;color:#555;border-bottom:2px solid #e0e0e0;white-space:nowrap}
+td{padding:.85rem 1rem;border-bottom:1px solid #f0f0f0;vertical-align:middle;color:#444}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:#fafafa}
+.td-actions{display:flex;gap:.4rem;flex-wrap:wrap}
+.empty-row td{text-align:center;padding:3rem;color:#aaa;font-size:.9rem}
+
+/* Admin Filters */
+.filter-bar{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem}
+.filter-bar select,.filter-bar input{padding:.5rem .9rem;border:2px solid #e0e0e0;border-radius:8px;font-size:.88rem;font-family:inherit;outline:none;transition:all .3s}
+.filter-bar select:focus,.filter-bar input:focus{border-color:var(--red)}
+
+/* Admin Form Grid */
+.form-grid{display:grid;gap:1rem}
+.form-grid.col2{grid-template-columns:1fr 1fr}
+.fg-group{display:flex;flex-direction:column;gap:.4rem}
+.fg-group label{font-weight:600;color:#555;font-size:.88rem}
+.fg-group input,.fg-group select,.fg-group textarea{padding:.75rem 1rem;border:2px solid #e0e0e0;border-radius:10px;font-size:.95rem;font-family:inherit;outline:none;transition:all .3s;background:#fafafa;color:#333}
+.fg-group input:focus,.fg-group select:focus,.fg-group textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(231,76,60,.1);background:white}
+.fg-group textarea{min-height:90px;resize:vertical}
+
+/* Admin Modal */
+.modal-overlay-adm{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:6000;align-items:center;justify-content:center;backdrop-filter:blur(5px)}
+.modal-overlay-adm.active{display:flex;animation:fadeIn .3s ease}
+.modal-box-adm{background:white;border-radius:20px;padding:2rem;width:90%;max-width:520px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:90vh;overflow-y:auto;animation:fadeIn .3s ease}
+.modal-header-adm{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.modal-header-adm h3{font-size:1.3rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.modal-close-adm{background:none;border:none;font-size:1.5rem;cursor:pointer;color:#aaa;transition:color .2s}
+.modal-close-adm:hover{color:var(--red)}
+.modal-footer-adm{display:flex;justify-content:flex-end;gap:.8rem;margin-top:1.5rem}
+
+/* Admin Content Editor */
+.content-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:1.5rem}
+.content-poster-card{background:white;border:2px solid #e0e0e0;border-radius:12px;padding:1.2rem;transition:all .3s}
+.content-poster-card:hover{border-color:var(--red);box-shadow:0 5px 15px rgba(231,76,60,.15)}
+.cpc-preview{display:flex;flex-direction:column;align-items:center;gap:.5rem;margin-bottom:1rem}
+.cpc-icon{font-size:2.5rem}
+.cpc-title{font-weight:700;color:#333;font-size:1rem;text-align:center}
+.story-edit-card{background:#fff5f5;border-radius:12px;padding:1.2rem;border-left:4px solid var(--red);margin-bottom:1rem;transition:all .3s}
+.story-edit-card:hover{box-shadow:0 5px 15px rgba(231,76,60,.15)}
+.sec-header{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem}
+.sec-avatar-sm{font-size:1.5rem;width:40px;height:40px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec-info .sn{font-weight:700;color:#333;font-size:.9rem}
+.sec-info .sl{font-size:.8rem;color:#888}
+
+/* Admin Toast */
+.toast-adm{position:fixed;bottom:2rem;right:2rem;background:#27ae60;color:white;padding:.9rem 1.5rem;border-radius:12px;font-weight:600;font-size:.9rem;box-shadow:0 5px 20px rgba(0,0,0,.2);z-index:9999;transform:translateY(100px);opacity:0;transition:all .4s ease;max-width:350px}
+.toast-adm.show{transform:translateY(0);opacity:1}
+.toast-adm.error{background:#e74c3c}
+
+/* Responsive */
+@media(max-width:768px){
+  .header-content h1{font-size:2rem}
+  .hero h2{font-size:1.8rem}
+  .nav-inner{flex-direction:column}
+  nav ul{justify-content:center}
+  .gate-row{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .dash-header{flex-direction:column}
+  .poster-title{font-size:1.5rem}
+}
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .admin-main-area{margin-left:0}
+  .hamburger-adm{display:flex!important}
+  .form-grid.col2{grid-template-columns:1fr}
+}
+.hamburger-adm{display:none;background:none;border:none;cursor:pointer;font-size:1.4rem;color:#555}
+.sidebar-overlay-adm{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:5050}
+.sidebar-overlay-adm.open{display:block}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════
+     LOGIN GATE
+════════════════════════════════════════════════ -->
+<div id="login-gate">
+  <div class="gate-card">
+    <div class="gate-logo">🚭</div>
+    <div class="gate-title">Say NO to Drugs & Smoking</div>
+    <div class="gate-subtitle">SMA Methodist Lubuk Pakam — Masuk atau daftar untuk melanjutkan</div>
+    <div class="gate-tabs">
+      <button class="gate-tab active" id="tab-login" onclick="switchTab('login')">🔑 Masuk</button>
+      <button class="gate-tab" id="tab-register" onclick="switchTab('register')">✨ Daftar</button>
+    </div>
+    <!-- Login -->
+    <div class="gate-form active" id="gform-login">
+      <div class="gate-error" id="login-error">Email/username atau kata sandi salah.</div>
+      <div class="gate-group"><label>Email / Username</label>
+        <input type="text" id="login-user" placeholder="Masukkan email atau username" autocomplete="username">
+      </div>
+      <div class="gate-group"><label>Kata Sandi</label>
+        <div class="pw-wrapper">
+          <input type="password" id="login-pass" placeholder="Masukkan kata sandi" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+          <span class="pw-toggle" onclick="togglePw('login-pass',this)">👁️</span>
+        </div>
+      </div>
+      <button class="gate-btn" onclick="doLogin()">🔑 Masuk Sekarang</button>
+      <div class="gate-footer">Demo: <strong>admin</strong> / <strong>1234</strong> &nbsp;|&nbsp; User: <strong>user</strong> / <strong>1234</strong></div>
+    </div>
+    <!-- Register -->
+    <div class="gate-form" id="gform-register">
+      <div class="gate-success-badge" id="reg-success">🎉 Akun berhasil dibuat! Silakan masuk.</div>
+      <div class="gate-row">
+        <div class="gate-group"><label>Nama Depan <span style="color:#e74c3c">*</span></label><input type="text" id="reg-fname" placeholder="Nama depan"></div>
+        <div class="gate-group"><label>Nama Belakang</label><input type="text" id="reg-lname" placeholder="Nama belakang"></div>
+      </div>
+      <div class="gate-group"><label>Email <span style="color:#e74c3c">*</span></label><input type="email" id="reg-email" placeholder="contoh@email.com"></div>
+      <div class="gate-group"><label>Kelas / Instansi</label>
+        <select id="reg-instansi">
+          <option value="">-- Pilih Kelas/Instansi --</option>
+          <option>Kelas 10</option><option>Kelas 11</option><option>Kelas 12</option>
+          <option>Guru / Staff</option><option>Masyarakat Umum</option>
+        </select>
+      </div>
+      <div class="gate-group"><label>Kata Sandi <span style="color:#e74c3c">*</span></label>
+        <div class="pw-wrapper">
+          <input type="password" id="reg-pass" placeholder="Min. 6 karakter">
+          <span class="pw-toggle" onclick="togglePw('reg-pass',this)">👁️</span>
+        </div>
+      </div>
+      <div style="margin-bottom:1rem;font-size:.85rem;color:#666;">
+        <label style="display:flex;align-items:flex-start;gap:.5rem;cursor:pointer;">
+          <input type="checkbox" id="reg-agree" style="width:auto;margin-top:3px;accent-color:#e74c3c;">
+          Saya menyetujui syarat &amp; ketentuan dan berkomitmen hidup bebas narkoba &amp; rokok
+        </label>
+      </div>
+      <button class="gate-btn" onclick="doRegister()">🌟 Daftar Sekarang</button>
+    </div>
+    <div class="gate-skip"><a onclick="skipLogin()">Lewati — Lanjut sebagai Tamu →</a></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     MAIN WEBSITE
+════════════════════════════════════════════════ -->
+<div id="main-content">
+  <header>
+    <div class="header-content">
+      <h1>🚭 SAY NO TO DRUGS &amp; SMOKING 🚭</h1>
+      <p>Lindungi Masa Depanmu, Tolak Narkoba dan Rokok!</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <ul>
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#bahaya">Bahaya</a></li>
+        <li><a href="#poster">Poster Digital</a></li>
+        <li><a href="#cerita">Cerita Nyata</a></li>
+        <li><a href="#penyebab">Penyebab</a></li>
+        <li><a href="#kampanye">Kampanye Sehat</a></li>
+        <li><a href="#pengaduan">Pengaduan</a></li>
+      </ul>
+      <div class="nav-auth" id="nav-auth"></div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="beranda" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h2>SMA METHODIST LUBUK PAKAM</h2>
+        <p>Mari bersama-sama membangun kesadaran untuk hidup sehat tanpa narkoba dan rokok. Masa depanmu terlalu berharga untuk dirusak!</p>
+        <a href="#kampanye" class="btn">💪 Mulai Hidup Sehat</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="container">
+    <div class="stats">
+      <div class="stat-card"><div class="stat-number" id="st-pengguna">3,3 Juta</div><div class="stat-label">Pengguna Narkoba di Indonesia</div></div>
+      <div class="stat-card"><div class="stat-number" id="st-perokok">70 Juta</div><div class="stat-label">Perokok Aktif di Indonesia</div></div>
+      <div class="stat-card"><div class="stat-number" id="st-kematian">50</div><div class="stat-label">Orang Meninggal/Hari Karena Narkoba</div></div>
+      <div class="stat-card"><div class="stat-number" id="st-anak">5,9 Juta</div><div class="stat-label">Perokok Anak Usia 10-18 Tahun</div></div>
+    </div>
+  </section>
+
+  <!-- User Dashboard -->
+  <section class="container">
+    <div id="user-dashboard">
+      <div class="dash-header">
+        <h3>📊 Dashboard Saya</h3>
+        <button class="btn-form" style="width:auto;padding:.6rem 1.4rem;" onclick="openModal('modal-pengaduan')">📢 Kirim Pengaduan Baru</button>
+      </div>
+      <div class="dash-stats" id="dash-stats"></div>
+      <h4 style="margin-bottom:1rem;color:#555;">📋 Riwayat Pengaduan Saya</h4>
+      <div class="complaint-list" id="dash-complaints"></div>
+    </div>
+  </section>
+
+  <!-- Bahaya -->
+  <section id="bahaya" class="container">
+    <h2 class="section-title">Edukasi Bahaya Narkoba dan Rokok</h2>
+    <div class="warning-box"><h4>⚠️ PERINGATAN PENTING!</h4><p>Narkoba dan rokok adalah pintu gerbang kehancuran. Satu keputusan salah bisa merusak seluruh hidupmu. Jangan pernah coba-coba!</p></div>
+    <div class="danger-grid">
+      <div class="danger-card"><div class="danger-icon">🧠</div><h3>Kerusakan Otak</h3><p>Narkoba dan rokok merusak sel-sel otak, menurunkan kemampuan berpikir, daya ingat, dan konsentrasi belajar. Efek jangka panjang bisa menyebabkan gangguan mental permanen.</p></div>
+      <div class="danger-card"><div class="danger-icon">💔</div><h3>Penyakit Jantung</h3><p>Zat kimia dalam rokok menyumbat pembuluh darah, meningkatkan risiko serangan jantung, stroke, dan kematian mendadak bahkan di usia muda.</p></div>
+      <div class="danger-card"><div class="danger-icon">🫁</div><h3>Kanker Paru-Paru</h3><p>90% kasus kanker paru-paru disebabkan oleh rokok. Tar dan karbon monoksida merusak jaringan paru-paru secara permanen dan fatal.</p></div>
+      <div class="danger-card"><div class="danger-icon">⛓️</div><h3>Kecanduan Parah</h3><p>Nikotin dan narkoba menyebabkan ketergantungan fisik dan psikologis yang sangat sulit dihentikan. Sekali terjebak, sangat sulit keluar.</p></div>
+      <div class="danger-card"><div class="danger-icon">👥</div><h3>Rusaknya Masa Depan</h3><p>Putus sekolah, kehilangan pekerjaan, hancurnya hubungan keluarga, dan stigma sosial adalah konsekuensi nyata dari penyalahgunaan narkoba dan rokok.</p></div>
+      <div class="danger-card"><div class="danger-icon">💀</div><h3>Kematian Dini</h3><p>Overdosis narkoba dan penyakit dari rokok membunuh jutaan orang setiap tahun. Jangan jadi korban berikutnya!</p></div>
+    </div>
+  </section>
+
+  <!-- Poster Digital -->
+  <section id="poster" class="container">
+    <h2 class="section-title">Poster Digital Anti Narkoba &amp; Rokok</h2>
+    <div class="poster-grid" id="poster-grid"></div>
+  </section>
+
+  <!-- Cerita Nyata -->
+  <section id="cerita" class="container">
+    <h2 class="section-title">Cerita Nyata, Pelajaran Nyata</h2>
+    <div id="story-list"></div>
+  </section>
+
+  <!-- Penyebab -->
+  <section id="penyebab" class="container">
+    <h2 class="section-title">Penyebab Penyalahgunaan Narkoba &amp; Rokok</h2>
+    <div class="causes-grid">
+      <div class="cause-card"><h4><div class="cause-number">1</div> Tekanan Teman Sebaya</h4><p>Keinginan untuk diterima dalam kelompok dan rasa takut dikucilkan membuat banyak remaja akhirnya mengikuti ajakan teman untuk mencoba narkoba atau rokok.</p></div>
+      <div class="cause-card"><h4><div class="cause-number">2</div> Masalah Keluarga</h4><p>Konflik di rumah, perceraian orang tua, kurangnya perhatian dan kasih sayang membuat remaja mencari "pelarian" yang berujung pada narkoba dan rokok.</p></div>
+      <div class="cause-card"><h4><div class="cause-number">3</div> Rasa Ingin Tahu</h4><p>Rasa penasaran yang tinggi tanpa disertai pengetahuan yang cukup tentang bahaya narkoba menjadi faktor utama percobaan pertama yang bisa berakibat fatal.</p></div>
+      <div class="cause-card"><h4><div class="cause-number">4</div> Stres dan Depresi</h4><p>Tekanan akademik, putus cinta, atau masalah sosial yang tidak ditangani dengan baik mendorong seseorang mencari "obat" yang salah untuk meredakan rasa sakit.</p></div>
+      <div class="cause-card"><h4><div class="cause-number">5</div> Pengaruh Media</h4><p>Konten yang mengglamourkan penggunaan narkoba dan rokok di media sosial atau film dapat membentuk persepsi keliru bahwa perilaku tersebut adalah hal yang "keren".</p></div>
+      <div class="cause-card"><h4><div class="cause-number">6</div> Mudahnya Akses</h4><p>Ketersediaan dan kemudahan mendapatkan rokok dan narkoba di lingkungan sekitar memperbesar risiko penyalahgunaan, terutama di kalangan remaja.</p></div>
+    </div>
+  </section>
+
+  <!-- Kampanye Sehat -->
+  <section id="kampanye" class="container">
+    <h2 class="section-title">🌿 Kampanye Hidup Sehat</h2>
+    <div class="campaign-grid">
+      <div class="campaign-card"><div class="campaign-icon">🏃</div><h3>Olahraga Rutin</h3><p>Berolahraga minimal 30 menit sehari — lari, basket, renang, atau sekadar jalan kaki. Tubuh aktif menghasilkan endorfin alami yang membuat kamu bahagia dan jauh dari stres!</p></div>
+      <div class="campaign-card"><div class="campaign-icon">📚</div><h3>Belajar &amp; Berprestasi</h3><p>Fokus pada pendidikanmu. Setiap nilai bagus dan prestasi yang kamu raih adalah bukti bahwa kamu bisa sukses tanpa narkoba dan rokok!</p></div>
+      <div class="campaign-card"><div class="campaign-icon">👨‍👩‍👧</div><h3>Komunikasi Keluarga</h3><p>Ceritakan masalahmu ke orangtua atau anggota keluarga yang kamu percaya. Mereka mencintaimu dan akan membantu menemukan solusi terbaik.</p></div>
+      <div class="campaign-card"><div class="campaign-icon">🎨</div><h3>Salurkan Kreativitas</h3><p>Musik, melukis, menulis, coding, atau crafting adalah cara produktif mengekspresikan diri. Jadikan passion-mu sebagai pelarian positif!</p></div>
+      <div class="campaign-card"><div class="campaign-icon">🤝</div><h3>Pilih Teman Baik</h3><p>Lingkungan sangat mempengaruhi. Berteman dengan orang-orang yang mendukung mimpimu, bukan yang mengajakmu ke hal negatif. Berani bilang TIDAK!</p></div>
+      <div class="campaign-card"><div class="campaign-icon">🧘</div><h3>Mental Health Awareness</h3><p>Belajar mengelola emosi dan stress dengan mindfulness, meditasi, atau konseling. Mencari bantuan profesional bukan tanda lemah, tapi bukti kekuatan!</p></div>
+      <div class="campaign-card"><div class="campaign-icon">🌟</div><h3>Punya Tujuan Hidup</h3><p>Tuliskan mimpi dan targetmu. Ketika kamu punya visi masa depan yang jelas, kamu akan berpikir dua kali sebelum melakukan hal yang bisa merusaknya.</p></div>
+      <div class="campaign-card"><div class="campaign-icon">🍎</div><h3>Gaya Hidup Sehat</h3><p>Makan bergizi, tidur cukup, minum air putih, hindari junk food berlebihan. Tubuh sehat = pikiran jernih = keputusan bijak!</p></div>
+    </div>
+    <div class="quote-box">
+      <blockquote>"Kesuksesan terbesar adalah ketika kamu bisa mengatakan TIDAK pada godaan dan TIDAK pada tekanan teman. Kamu lebih kuat dari yang kamu kira!"</blockquote>
+      <cite>— Motivasi Generasi Anti Narkoba</cite>
+    </div>
+  </section>
+
+  <!-- Bantuan -->
+  <section class="container">
+    <div style="background:linear-gradient(135deg,#28a745,#20c997);color:white;padding:3rem;border-radius:15px;text-align:center;box-shadow:0 10px 30px rgba(40,167,69,.3);">
+      <h2 style="font-size:2.5rem;margin-bottom:1rem;">Butuh Bantuan?</h2>
+      <p style="font-size:1.2rem;margin-bottom:2rem;">Jika kamu atau temanmu sedang berjuang melawan kecanduan, jangan ragu untuk mencari bantuan!</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:2rem;">
+        <div><h4 style="margin-bottom:.5rem;">📞 BIMBINGAN KONSELING SMA</h4><p style="font-size:1.5rem;font-weight:bold;">0822-9429-4757</p></div>
+        <div><h4 style="margin-bottom:.5rem;">☎️ BNN (Bebas Pulsa)</h4><p style="font-size:1.5rem;font-weight:bold;">0800-1-622622</p></div>
+        <div><h4 style="margin-bottom:.5rem;">👨‍⚕️ KEPALA SEKOLAH</h4><p style="font-size:1.5rem;font-weight:bold;">0812-6497-6447</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pengaduan -->
+  <section id="pengaduan" class="container">
+    <h2 class="section-title">Pengaduan &amp; Pelaporan</h2>
+    <div id="pengaduan-section">
+      <div class="pengaduan-info">
+        <div class="pengaduan-info-card"><div class="icon">🔒</div><h4>100% Anonim</h4><p>Identitas Anda dapat kami rahasiakan sepenuhnya jika diminta</p></div>
+        <div class="pengaduan-info-card"><div class="icon">⚡</div><h4>Respon Cepat</h4><p>Pengaduan akan ditindaklanjuti dalam 1x24 jam kerja</p></div>
+        <div class="pengaduan-info-card"><div class="icon">🤝</div><h4>Dilindungi</h4><p>Pelapor dilindungi undang-undang dari tindakan balasan</p></div>
+        <div class="pengaduan-info-card"><div class="icon">📊</div><h4>Ditangani Serius</h4><p>Setiap laporan diteruskan ke pihak berwenang terkait</p></div>
+      </div>
+      <div style="text-align:center;">
+        <p style="font-size:1.1rem;color:#555;margin-bottom:1.5rem;">Jika kamu melihat atau mengetahui adanya kasus penyalahgunaan narkoba, penjualan rokok ilegal, atau pelanggaran terkait, <strong>laporkan sekarang!</strong> Aksimu bisa menyelamatkan nyawa.</p>
+        <button onclick="openModal('modal-pengaduan')" class="btn-form" style="width:auto;padding:1.2rem 3rem;font-size:1.15rem;border-radius:50px;">📢 Buat Pengaduan Sekarang</button>
+        <p style="margin-top:1rem;font-size:.9rem;color:#999;">atau hubungi langsung: BNN 0800-1-622622 (Bebas Pulsa) | Polisi 110</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; Cyndi, Felicia, Rosalind, Vonie, Claude.AI</p>
+      <p style="margin-top:1rem;font-size:1.2rem;">💚 Hidup Sehat adalah Pilihan Terbaik 💚</p>
+    </div>
+  </footer>
+
+  <!-- Modal Pengaduan -->
+  <div class="modal-overlay" id="modal-pengaduan">
+    <div class="modal-box" style="max-width:560px;">
+      <button class="modal-close" onclick="closeModal('modal-pengaduan')">&times;</button>
+      <div class="modal-icon">📢</div>
+      <div class="modal-title">Formulir Pengaduan</div>
+      <div class="modal-subtitle">Laporkan kasus narkoba atau pelanggaran dengan aman &amp; terpercaya</div>
+      <div class="form-group"><label>Nama Pelapor <span class="label-badge">OPSIONAL</span></label><input type="text" id="p-nama" placeholder="Boleh kosong jika ingin anonim"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Kategori Pengaduan <span class="star">*</span></label>
+          <select id="p-kategori">
+            <option value="">-- Pilih Kategori --</option>
+            <option>Penjualan Narkoba</option><option>Penggunaan Narkoba</option>
+            <option>Penjualan Rokok kepada Anak</option><option>Bully / Tekanan Sebaya</option>
+            <option>Informasi Penyalahgunaan Lain</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Lokasi Kejadian <span class="star">*</span></label><input type="text" id="p-lokasi" placeholder="Alamat / area kejadian"></div>
+      </div>
+      <div class="form-group"><label>Deskripsi Kejadian <span class="star">*</span></label><textarea id="p-isi" placeholder="Ceritakan secara singkat kejadian yang ingin dilaporkan..."></textarea></div>
+      <div class="form-group"><label>Waktu Kejadian</label><input type="datetime-local" id="p-waktu"></div>
+      <div class="form-group"><label>Kontak Anda <span class="label-badge">OPSIONAL</span></label><input type="text" id="p-kontak" placeholder="No. HP / Email"></div>
+      <div style="background:#fff3cd;border-left:4px solid #ffc107;border-radius:8px;padding:.8rem 1rem;margin-bottom:1rem;font-size:.87rem;color:#856404;">🔒 <strong>Kerahasiaan Terjamin:</strong> Data Anda dijaga dan hanya digunakan untuk keperluan investigasi.</div>
+      <button class="btn-form" onclick="submitPengaduan()">📨 Kirim Pengaduan</button>
+    </div>
+  </div>
+
+  <!-- Modal Profil -->
+  <div class="modal-overlay" id="modal-profil">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-profil')">&times;</button>
+      <div class="modal-icon">👤</div>
+      <div class="modal-title">Edit Profil</div>
+      <div class="modal-subtitle">Perbarui informasi akun Anda</div>
+      <div class="form-group"><label>Nama Lengkap</label><input type="text" id="profil-nama"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="profil-email"></div>
+      <div class="form-group"><label>Kelas / Instansi</label>
+        <select id="profil-instansi">
+          <option value="">-- Pilih --</option>
+          <option>Kelas 10</option><option>Kelas 11</option><option>Kelas 12</option>
+          <option>Guru / Staff</option><option>Masyarakat Umum</option>
+        </select>
+      </div>
+      <button class="btn-form" onclick="saveProfil()">💾 Simpan Perubahan</button>
+    </div>
+  </div>
+</div><!-- #main-content -->
+
+<!-- Toast User -->
+<div class="toast" id="toast"></div>
+
+<!-- ════════════════════════════════════════════════
+     ADMIN PANEL OVERLAY
+════════════════════════════════════════════════ -->
+<div id="admin-panel-overlay">
+  <div class="sidebar-overlay-adm" id="sidebar-overlay-adm" onclick="closeSidebar()"></div>
+  <div class="admin-wrap">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">🚭</div>
+        <div class="sidebar-title">Say NO Panel</div>
+        <div class="sidebar-sub">Administrator Dashboard</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-adm">Overview</div>
+        <div class="nav-item-adm active" onclick="showAdmPage('dashboard')"><span class="ni-icon">📊</span> Dashboard</div>
+        <div class="nav-section-adm">Manajemen</div>
+        <div class="nav-item-adm" onclick="showAdmPage('pengguna')"><span class="ni-icon">👥</span> Pengguna</div>
+        <div class="nav-item-adm" onclick="showAdmPage('pengaduan-adm')"><span class="ni-icon">📋</span> Pengaduan <span class="nav-badge-adm" id="badge-baru">0</span></div>
+        <div class="nav-section-adm">Konten Website</div>
+        <div class="nav-item-adm" onclick="showAdmPage('poster-adm')"><span class="ni-icon">🖼️</span> Poster Digital</div>
+        <div class="nav-item-adm" onclick="showAdmPage('cerita-adm')"><span class="ni-icon">📖</span> Cerita Nyata</div>
+        <div class="nav-item-adm" onclick="showAdmPage('statistik-adm')"><span class="ni-icon">📈</span> Statistik Edukasi</div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="admin-avatar-bar">
+          <div class="av-circle">👑</div>
+          <div class="av-info"><div class="av-name" id="adm-name-display">Administrator</div><div class="av-role">Super Admin</div></div>
+        </div>
+        <button class="logout-btn-adm" onclick="adminLogout()">🚪 Keluar dari Admin</button>
+        <button class="logout-btn-adm" style="margin-top:.4rem;color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.2);" onclick="backToSite()">← Kembali ke Website</button>
+      </div>
+    </aside>
+
+    <!-- Admin Main -->
+    <main class="admin-main-area">
+      <div class="topbar-adm">
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <button class="hamburger-adm" onclick="openSidebar()">☰</button>
+          <h2 id="adm-page-title">📊 Dashboard</h2>
+        </div>
+        <div class="topbar-right-adm">
+          <div class="search-box-adm"><span class="search-icon-adm">🔍</span><input type="text" id="adm-search" placeholder="Cari..." oninput="handleAdmSearch()"></div>
+        </div>
+      </div>
+
+      <!-- Dashboard -->
+      <div class="adm-page active" id="adm-page-dashboard">
+        <div class="summary-grid" id="summary-cards"></div>
+        <div class="section-card-adm">
+          <div class="sc-header-adm"><span class="sc-title-adm">📋 Pengaduan Terbaru</span><button class="btn-primary btn-sm" onclick="showAdmPage('pengaduan-adm')">Lihat Semua →</button></div>
+          <div class="table-wrap"><table id="dash-recent-table"><thead><tr><th>Nama</th><th>Kategori</th><th>Lokasi</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- Pengguna -->
+      <div class="adm-page" id="adm-page-pengguna">
+        <div class="section-card-adm">
+          <div class="sc-header-adm">
+            <span class="sc-title-adm">👥 Daftar Pengguna</span>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+              <input type="text" id="user-search" placeholder="🔍 Cari pengguna..." style="padding:.4rem .9rem;border:2px solid #e0e0e0;border-radius:8px;font-size:.88rem;outline:none;" oninput="renderUsers()">
+              <button class="btn-primary" onclick="openAddUserModal()">+ Tambah User</button>
+            </div>
+          </div>
+          <div class="table-wrap"><table id="user-table"><thead><tr><th>#</th><th>Nama</th><th>Email</th><th>Instansi</th><th>Role</th><th>Bergabung</th><th>Aksi</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- Pengaduan Admin -->
+      <div class="adm-page" id="adm-page-pengaduan-adm">
+        <div class="section-card-adm">
+          <div class="sc-header-adm">
+            <span class="sc-title-adm">📋 Manajemen Pengaduan</span>
+            <div class="filter-bar" style="margin-bottom:0;">
+              <select id="filter-status" onchange="renderComplaints()"><option value="">Semua Status</option><option value="baru">Baru</option><option value="diproses">Diproses</option><option value="selesai">Selesai</option></select>
+              <select id="filter-kategori" onchange="renderComplaints()"><option value="">Semua Kategori</option><option>Penjualan Narkoba</option><option>Penggunaan Narkoba</option><option>Penjualan Rokok kepada Anak</option><option>Bully / Tekanan Sebaya</option><option>Informasi Penyalahgunaan Lain</option></select>
+              <input type="text" id="complaint-search" placeholder="🔍 Cari..." style="padding:.4rem .9rem;border:2px solid #e0e0e0;border-radius:8px;font-size:.88rem;outline:none;" oninput="renderComplaints()">
+            </div>
+          </div>
+          <div class="table-wrap"><table id="complaint-table"><thead><tr><th>#</th><th>Pelapor</th><th>Kategori</th><th>Lokasi</th><th>Deskripsi</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- Poster Admin -->
+      <div class="adm-page" id="adm-page-poster-adm">
+        <div class="section-card-adm">
+          <div class="sc-header-adm"><span class="sc-title-adm">🖼️ Kelola Poster Digital</span></div>
+          <div class="content-grid" id="poster-editor"></div>
+        </div>
+      </div>
+
+      <!-- Cerita Admin -->
+      <div class="adm-page" id="adm-page-cerita-adm">
+        <div class="section-card-adm">
+          <div class="sc-header-adm"><span class="sc-title-adm">📖 Kelola Cerita Nyata</span></div>
+          <div id="cerita-editor"></div>
+        </div>
+      </div>
+
+      <!-- Statistik Admin -->
+      <div class="adm-page" id="adm-page-statistik-adm">
+        <div class="section-card-adm">
+          <div class="sc-header-adm"><span class="sc-title-adm">📈 Edit Statistik Edukasi</span></div>
+          <p style="color:#888;font-size:.9rem;margin-bottom:1.5rem;">Data ini ditampilkan di halaman utama website kampanye.</p>
+          <div class="form-grid col2">
+            <div class="fg-group"><label>Pengguna Narkoba di Indonesia</label><input type="text" id="adm-st-pengguna" placeholder="misal: 3,3 Juta"></div>
+            <div class="fg-group"><label>Perokok Aktif di Indonesia</label><input type="text" id="adm-st-perokok" placeholder="misal: 70 Juta"></div>
+            <div class="fg-group"><label>Kematian/Hari karena Narkoba</label><input type="text" id="adm-st-kematian" placeholder="misal: 50"></div>
+            <div class="fg-group"><label>Perokok Anak (10-18 Tahun)</label><input type="text" id="adm-st-anak" placeholder="misal: 5,9 Juta"></div>
+          </div>
+          <div style="margin-top:1.5rem;"><button class="btn-primary" onclick="saveStats()">💾 Simpan Perubahan Statistik</button></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Admin Modals -->
+<div class="modal-overlay-adm" id="modal-user">
+  <div class="modal-box-adm">
+    <div class="modal-header-adm"><h3 id="user-modal-title">➕ Tambah Pengguna</h3><button class="modal-close-adm" onclick="closeAdmModal('modal-user')">&times;</button></div>
+    <input type="hidden" id="edit-user-id">
+    <div class="form-grid col2">
+      <div class="fg-group"><label>Nama Lengkap *</label><input type="text" id="edit-user-nama" placeholder="Nama pengguna"></div>
+      <div class="fg-group"><label>Email / Username *</label><input type="text" id="edit-user-email" placeholder="email atau username"></div>
+      <div class="fg-group"><label>Role</label><select id="edit-user-role"><option value="user">User</option><option value="admin">Admin</option></select></div>
+      <div class="fg-group"><label>Instansi</label><select id="edit-user-instansi"><option value="">-- Pilih --</option><option>Kelas 10</option><option>Kelas 11</option><option>Kelas 12</option><option>Guru / Staff</option><option>Masyarakat Umum</option></select></div>
+      <div class="fg-group"><label>Kata Sandi <span id="pass-hint" style="color:#aaa;font-size:.8rem;">(kosongkan jika tidak diubah)</span></label><input type="password" id="edit-user-pass" placeholder="Kata sandi baru"></div>
+    </div>
+    <div class="modal-footer-adm"><button class="btn-secondary-adm" onclick="closeAdmModal('modal-user')">Batal</button><button class="btn-primary" onclick="saveUser()">💾 Simpan</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay-adm" id="modal-complaint-view">
+  <div class="modal-box-adm" style="max-width:560px;">
+    <div class="modal-header-adm"><h3>📋 Detail Pengaduan</h3><button class="modal-close-adm" onclick="closeAdmModal('modal-complaint-view')">&times;</button></div>
+    <div id="complaint-detail"></div>
+    <div class="modal-footer-adm"><button class="btn-secondary-adm" onclick="closeAdmModal('modal-complaint-view')">Tutup</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay-adm" id="modal-poster">
+  <div class="modal-box-adm">
+    <div class="modal-header-adm"><h3>✏️ Edit Poster Digital</h3><button class="modal-close-adm" onclick="closeAdmModal('modal-poster')">&times;</button></div>
+    <input type="hidden" id="poster-id">
+    <div class="form-grid">
+      <div class="fg-group"><label>Ikon (emoji)</label><input type="text" id="poster-icon" placeholder="misal: 🚫"></div>
+      <div class="fg-group"><label>Judul Poster</label><input type="text" id="poster-title-input" placeholder="STOP NARKOBA!"></div>
+      <div class="fg-group"><label>Teks Konten (gunakan \n untuk baris baru)</label><textarea id="poster-text-input" placeholder="Baris pertama\nBaris kedua\nBaris ketiga"></textarea></div>
+    </div>
+    <div class="modal-footer-adm"><button class="btn-secondary-adm" onclick="closeAdmModal('modal-poster')">Batal</button><button class="btn-primary" onclick="savePoster()">💾 Simpan</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay-adm" id="modal-cerita">
+  <div class="modal-box-adm">
+    <div class="modal-header-adm"><h3>✏️ Edit Cerita</h3><button class="modal-close-adm" onclick="closeAdmModal('modal-cerita')">&times;</button></div>
+    <input type="hidden" id="cerita-id">
+    <div class="form-grid">
+      <div class="fg-group"><label>Nama Tokoh</label><input type="text" id="cerita-nama"></div>
+      <div class="fg-group"><label>Label / Status</label><input type="text" id="cerita-label"></div>
+      <div class="fg-group"><label>Avatar (emoji)</label><input type="text" id="cerita-avatar"></div>
+      <div class="fg-group"><label>Warna Aksen</label><input type="color" id="cerita-warna" value="#e74c3c"></div>
+      <div class="fg-group"><label>Isi Cerita</label><textarea id="cerita-isi" style="min-height:120px;"></textarea></div>
+    </div>
+    <div class="modal-footer-adm"><button class="btn-secondary-adm" onclick="closeAdmModal('modal-cerita')">Batal</button><button class="btn-primary" onclick="saveCerita()">💾 Simpan</button></div>
+  </div>
+</div>
+
+<!-- Admin Toast -->
+<div class="toast-adm" id="adm-toast"></div>
+
+<script>
+// ════════════════════════════════════════════════
+// DATABASE — LocalStorage simulation
+// ════════════════════════════════════════════════
+const DB = {
+  init() {
+    if (!localStorage.getItem('db_initialized')) {
+      localStorage.setItem('users', JSON.stringify([
+        {id:1,nama:'Administrator',email:'admin',password:'1234',role:'admin',instansi:'Staff',tanggal:'2024-01-01'},
+        {id:2,nama:'Budi Santoso',email:'user',password:'1234',role:'user',instansi:'Kelas 11',tanggal:'2024-01-10'},
+        {id:3,nama:'Siti Rahayu',email:'siti@email.com',password:'pass123',role:'user',instansi:'Kelas 12',tanggal:'2024-01-15'},
+      ]));
+      localStorage.setItem('complaints', JSON.stringify([
+        {id:1,nama:'Anonim',email:'',kategori:'Penjualan Rokok kepada Anak',lokasi:'Kantin Sekolah Blok B',isi:'Ada oknum yang menjual rokok kepada siswa kelas 10 di area kantin belakang sekolah.',tanggal:'2024-03-01',waktu:'',kontak:'',status:'selesai',userId:null},
+        {id:2,nama:'Budi Santoso',email:'user',kategori:'Penggunaan Narkoba',lokasi:'WC Lantai 2 Gedung C',isi:'Terlihat beberapa siswa mencurigakan sering berlama-lama di toilet lantai 2 dan tercium bau aneh.',tanggal:'2024-03-10',waktu:'2024-03-10T14:30',kontak:'0812xxxxx',status:'diproses',userId:2},
+        {id:3,nama:'Anonim',email:'',kategori:'Bully / Tekanan Sebaya',lokasi:'Parkiran Motor',isi:'Ada siswa senior yang memaksa adik kelas untuk mencoba rokok di area parkir.',tanggal:'2024-03-15',waktu:'',kontak:'',status:'baru',userId:null},
+      ]));
+      localStorage.setItem('content', JSON.stringify({
+        posters:[
+          {id:1,icon:'🚫',title:'STOP NARKOBA!',text:'Jangan Rusak Hidupmu\nDengan Satu Keputusan Bodoh\nKATAKAN TIDAK!',color:'poster-1'},
+          {id:2,icon:'🚭',title:'ROKOK MEMBUNUH',text:'Setiap Batang Rokok\nMemotong 11 Menit Hidupmu\nPILIH HIDUP SEHAT!',color:'poster-2'},
+          {id:3,icon:'⚠️',title:'BAHAYA TERSEMBUNYI',text:'Narkoba Menghancurkan\nMasa Depanmu\nJANGAN TERTIPU!',color:'poster-3'},
+          {id:4,icon:'💚',title:'HIDUP SEHAT = BAHAGIA',text:'Generasi Muda Bebas Narkoba\nAdalah Harapan Bangsa\nBERANI MENOLAK!',color:'poster-4'},
+        ],
+        stories:[
+          {id:1,nama:'Rizky, 19 tahun',label:'Mantan Perokok — Kini Atlet Renang',avatar:'🏊',warna:'#e74c3c',isi:'"Dulu aku pikir merokok itu kelihatan keren. Tapi setelah 2 tahun, aku mulai sesak nafas, prestasiku di renang anjlok, dan teman-teman baikku mulai menjauh. Aku sadar dan berhenti, sekarang aku sudah bisa lomba renang tingkat provinsi. Percayalah, berhenti itu bisa!"'},
+          {id:2,nama:'Maya, 22 tahun',label:'Mahasiswi — Survivor Kecanduan Narkoba',avatar:'🌸',warna:'#e67e22',isi:'"Teman sebaya mengajakku mencoba narkoba dengan alasan menghilangkan stress ujian. Dalam 6 bulan, hidupku hancur total — DO dari kampus, keluarga kecewa, tabungan habis. Berkat rehabilitasi dan dukungan keluarga, aku kini kuliah lagi dan aktif menjadi konselor anti narkoba."'},
+          {id:3,nama:'Dimas, 17 tahun',label:'Siswa Kelas 12 — Anti Narkoba Ambassador',avatar:'🦁',warna:'#9b59b6',isi:'"Saat teman-teman mulai merokok, aku memilih untuk berani mengatakan TIDAK. Mereka awalnya mengejek, tapi sekarang justru aku yang menjadi ketua OSIS dan dapat beasiswa. Keberanian menolak adalah kekuatan terbesar yang pernah kupunya!"'},
+        ],
+        stats:{pengguna:'3,3 Juta',perokok:'70 Juta',kematian:'50',perokokAnak:'5,9 Juta'}
+      }));
+      localStorage.setItem('db_initialized','1');
+      localStorage.setItem('next_user_id','4');
+      localStorage.setItem('next_complaint_id','4');
+    }
+  },
+  getUsers(){return JSON.parse(localStorage.getItem('users')||'[]')},
+  saveUsers(u){localStorage.setItem('users',JSON.stringify(u))},
+  findUser(e,p){return this.getUsers().find(u=>(u.email===e||u.nama===e)&&u.password===p)},
+  getUserById(id){return this.getUsers().find(u=>u.id===id)},
+  addUser(d){const u=this.getUsers(),id=parseInt(localStorage.getItem('next_user_id')||'4');u.push({id,...d,role:d.role||'user',tanggal:new Date().toISOString().slice(0,10)});this.saveUsers(u);localStorage.setItem('next_user_id',id+1);return id},
+  updateUser(id,d){this.saveUsers(this.getUsers().map(u=>u.id===id?{...u,...d}:u))},
+  deleteUser(id){this.saveUsers(this.getUsers().filter(u=>u.id!==id))},
+  getComplaints(){return JSON.parse(localStorage.getItem('complaints')||'[]')},
+  saveComplaints(c){localStorage.setItem('complaints',JSON.stringify(c))},
+  addComplaint(d){const c=this.getComplaints(),id=parseInt(localStorage.getItem('next_complaint_id')||'4');c.push({id,...d,tanggal:new Date().toISOString().slice(0,10),status:'baru'});this.saveComplaints(c);localStorage.setItem('next_complaint_id',id+1);return id},
+  updateComplaint(id,d){this.saveComplaints(this.getComplaints().map(x=>x.id===id?{...x,...d}:x))},
+  deleteComplaint(id){this.saveComplaints(this.getComplaints().filter(x=>x.id!==id))},
+  getComplaintsByUser(uid){const u=this.getUserById(uid);if(!u)return[];return this.getComplaints().filter(c=>c.userId===uid||c.nama===u.nama||c.email===u.email)},
+  getContent(){return JSON.parse(localStorage.getItem('content')||'{}')},
+  saveContent(c){localStorage.setItem('content',JSON.stringify(c))},
+  getSession(){return JSON.parse(sessionStorage.getItem('currentUser')||'null')},
+  setSession(u){sessionStorage.setItem('currentUser',JSON.stringify(u))},
+  clearSession(){sessionStorage.removeItem('currentUser')},
+};
+
+// ════════════════════════════════════════════════
+// USER SITE LOGIC
+// ════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  DB.init();
+  renderPosters(); renderStories(); renderStats();
+  document.body.style.overflow='hidden';
+  const s=DB.getSession();
+  if(s&&s.role==='admin'){unlockSite(s,true);}
+  else if(s){unlockSite(s,false);}
+});
+
+function switchTab(t){
+  document.getElementById('gform-login').classList.toggle('active',t==='login');
+  document.getElementById('gform-register').classList.toggle('active',t==='register');
+  document.getElementById('tab-login').classList.toggle('active',t==='login');
+  document.getElementById('tab-register').classList.toggle('active',t==='register');
+}
+function togglePw(id,el){const i=document.getElementById(id);i.type=i.type==='password'?'text':'password';el.textContent=i.type==='password'?'👁️':'🙈'}
+
+function doLogin(){
+  const u=document.getElementById('login-user').value.trim();
+  const p=document.getElementById('login-pass').value;
+  const err=document.getElementById('login-error');
+  if(!u||!p){err.textContent='Harap isi email/username dan kata sandi.';err.classList.add('show');return}
+  const user=DB.findUser(u,p);
+  if(!user){err.textContent='Email/username atau kata sandi salah.';err.classList.add('show');return}
+  err.classList.remove('show');
+  DB.setSession(user);
+  unlockSite(user, user.role==='admin');
+}
+
+function doRegister(){
+  const fname=document.getElementById('reg-fname').value.trim();
+  const lname=document.getElementById('reg-lname').value.trim();
+  const email=document.getElementById('reg-email').value.trim();
+  const instansi=document.getElementById('reg-instansi').value;
+  const pass=document.getElementById('reg-pass').value;
+  const agree=document.getElementById('reg-agree').checked;
+  if(!fname||!email||!pass){showToast('⚠️ Harap lengkapi semua field wajib (*)','error');return}
+  if(!agree){showToast('⚠️ Harap centang persetujuan terlebih dahulu.','error');return}
+  if(pass.length<6){showToast('⚠️ Kata sandi minimal 6 karakter.','error');return}
+  if(DB.getUsers().find(u=>u.email===email)){showToast('⚠️ Email sudah terdaftar.','error');return}
+  DB.addUser({nama:fname+(lname?' '+lname:''),email,password:pass,instansi:instansi||'Masyarakat Umum'});
+  const suc=document.getElementById('reg-success');
+  suc.classList.add('show');
+  setTimeout(()=>{suc.classList.remove('show');switchTab('login');document.getElementById('login-user').value=email},2000);
+}
+
+function skipLogin(){
+  DB.setSession({id:null,nama:'Tamu',role:'guest'});
+  unlockSite({nama:'Tamu',role:'guest'},false);
+}
+
+function unlockSite(user,isAdmin){
+  const gate=document.getElementById('login-gate');
+  gate.classList.add('fade-out');
+  setTimeout(()=>{
+    gate.style.display='none';
+    if(isAdmin){
+      document.getElementById('admin-panel-overlay').style.display='block';
+      document.getElementById('main-content').style.display='none';
+      document.getElementById('adm-name-display').textContent=user.nama;
+      initAdminPanel();
+    } else {
+      document.getElementById('main-content').style.display='block';
+      document.getElementById('admin-panel-overlay').style.display='none';
+    }
+    document.body.style.overflow='';
+    renderNavAuth(user);
+    if(user.role==='user') renderUserDashboard(user);
+    showToast('✅ Selamat datang, '+user.nama+'! 🎉');
+  },600);
+}
+
+function renderNavAuth(user){
+  const el=document.getElementById('nav-auth');
+  if(!el)return;
+  if(!user||user.role==='guest'){
+    el.innerHTML=`<button class="btn-nav btn-nav-login" onclick="showLoginGate()">🔑 Masuk</button><button class="btn-nav btn-nav-register" onclick="showLoginGate('register')">✨ Daftar</button>`;
+  } else if(user.role==='admin'){
+    el.innerHTML=`<span class="btn-nav btn-nav-user">👑 ${user.nama}</span><button class="btn-nav btn-nav-admin" onclick="openAdminPanel()">⚙️ Admin Panel</button><button class="btn-nav btn-nav-logout" onclick="doLogout()">🚪 Keluar</button>`;
+  } else {
+    el.innerHTML=`<button class="btn-nav btn-nav-user" onclick="openProfilModal()">👤 ${user.nama}</button><button class="btn-nav btn-nav-logout" onclick="doLogout()">🚪 Keluar</button>`;
+  }
+}
+
+function openAdminPanel(){
+  document.getElementById('main-content').style.display='none';
+  document.getElementById('admin-panel-overlay').style.display='block';
+  initAdminPanel();
+}
+function backToSite(){
+  document.getElementById('admin-panel-overlay').style.display='none';
+  document.getElementById('main-content').style.display='block';
+}
+
+function showLoginGate(tab='login'){
+  document.getElementById('main-content').style.display='none';
+  document.getElementById('admin-panel-overlay').style.display='none';
+  const gate=document.getElementById('login-gate');
+  gate.style.display='flex'; gate.classList.remove('fade-out');
+  document.body.style.overflow='hidden';
+  switchTab(tab);
+}
+function doLogout(){DB.clearSession();showLoginGate()}
+
+function renderPosters(){
+  const c=DB.getContent(); const pg=document.getElementById('poster-grid'); if(!pg)return;
+  pg.innerHTML=(c.posters||[]).map(p=>`<div class="poster-card ${p.color}"><div class="poster-icon">${p.icon}</div><div class="poster-title">${p.title}</div><div class="poster-text">${p.text.replace(/\n/g,'<br>')}</div></div>`).join('');
+}
+function renderStories(){
+  const c=DB.getContent(); const sl=document.getElementById('story-list'); if(!sl)return;
+  sl.innerHTML=(c.stories||[]).map(s=>`<div class="story-card"><div class="story-header"><div class="story-avatar" style="background:linear-gradient(135deg,${s.warna},${s.warna}aa);">${s.avatar}</div><div class="story-info"><h4>${s.nama}</h4><p>${s.label}</p></div></div><div class="story-content">${s.isi}</div></div>`).join('');
+}
+function renderStats(){
+  const c=DB.getContent(); const st=c.stats||{};
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+  set('st-pengguna',st.pengguna||'3,3 Juta');set('st-perokok',st.perokok||'70 Juta');
+  set('st-kematian',st.kematian||'50');set('st-anak',st.perokokAnak||'5,9 Juta');
+}
+function renderUserDashboard(user){
+  const dash=document.getElementById('user-dashboard'); if(!dash)return;
+  dash.style.display='block';
+  const my=user.id?DB.getComplaintsByUser(user.id):[];
+  const baru=my.filter(c=>c.status==='baru').length;
+  const diproses=my.filter(c=>c.status==='diproses').length;
+  const selesai=my.filter(c=>c.status==='selesai').length;
+  document.getElementById('dash-stats').innerHTML=`
+    <div class="dash-stat"><div class="ds-num">${my.length}</div><div class="ds-lbl">Total Laporan</div></div>
+    <div class="dash-stat"><div class="ds-num" style="background:linear-gradient(135deg,#856404,#f39c12);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">${baru}</div><div class="ds-lbl">Menunggu</div></div>
+    <div class="dash-stat"><div class="ds-num" style="background:linear-gradient(135deg,#004085,#3498db);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">${diproses}</div><div class="ds-lbl">Diproses</div></div>
+    <div class="dash-stat"><div class="ds-num" style="background:linear-gradient(135deg,#155724,#27ae60);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">${selesai}</div><div class="ds-lbl">Selesai</div></div>`;
+  const list=document.getElementById('dash-complaints');
+  if(my.length===0){list.innerHTML=`<div class="empty-state"><div class="es-icon">📭</div><p>Belum ada pengaduan. Klik tombol di atas untuk melaporkan.</p></div>`;return}
+  list.innerHTML=[...my].sort((a,b)=>b.id-a.id).map(c=>`<div class="complaint-item"><div class="ci-info"><h5>${c.kategori}</h5><p>📍 ${c.lokasi}</p><p class="ci-meta">📅 ${c.tanggal}</p></div><span class="badge badge-${c.status}">${c.status.toUpperCase()}</span></div>`).join('');
+}
+
+function submitPengaduan(){
+  const kategori=document.getElementById('p-kategori').value;
+  const lokasi=document.getElementById('p-lokasi').value.trim();
+  const isi=document.getElementById('p-isi').value.trim();
+  if(!kategori){showToast('⚠️ Pilih kategori pengaduan.','error');return}
+  if(!lokasi){showToast('⚠️ Lokasi kejadian wajib diisi.','error');return}
+  if(!isi){showToast('⚠️ Deskripsi kejadian wajib diisi.','error');return}
+  const session=DB.getSession();
+  DB.addComplaint({
+    nama:document.getElementById('p-nama').value.trim()||((session&&session.nama!=='Tamu')?session.nama:'Anonim'),
+    email:session&&session.email?session.email:'',
+    kategori,lokasi,isi,
+    waktu:document.getElementById('p-waktu').value,
+    kontak:document.getElementById('p-kontak').value.trim(),
+    userId:session&&session.id?session.id:null
+  });
+  closeModal('modal-pengaduan');
+  ['p-nama','p-kategori','p-lokasi','p-isi','p-waktu','p-kontak'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});
+  showToast('📨 Pengaduan berhasil dikirim! Terima kasih.');
+  if(session&&session.role==='user')renderUserDashboard(session);
+}
+
+function openProfilModal(){
+  const s=DB.getSession(); if(!s||!s.id)return;
+  const u=DB.getUserById(s.id); if(!u)return;
+  document.getElementById('profil-nama').value=u.nama;
+  document.getElementById('profil-email').value=u.email;
+  document.getElementById('profil-instansi').value=u.instansi||'';
+  openModal('modal-profil');
+}
+function saveProfil(){
+  const s=DB.getSession(); if(!s||!s.id)return;
+  const nama=document.getElementById('profil-nama').value.trim();
+  const email=document.getElementById('profil-email').value.trim();
+  const instansi=document.getElementById('profil-instansi').value;
+  if(!nama||!email){showToast('⚠️ Nama dan email wajib diisi.','error');return}
+  DB.updateUser(s.id,{nama,email,instansi});
+  DB.setSession({...s,nama,email,instansi});
+  closeModal('modal-profil');showToast('✅ Profil berhasil diperbarui!');
+  renderNavAuth(DB.getSession());
+}
+
+function openModal(id){document.getElementById(id).classList.add('active');document.body.style.overflow='hidden'}
+function closeModal(id){document.getElementById(id).classList.remove('active');document.body.style.overflow=''}
+document.querySelectorAll('.modal-overlay').forEach(el=>el.addEventListener('click',function(e){if(e.target===this)closeModal(this.id)}));
+
+function showToast(msg,type='success'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast'+(type==='error'?' error':'');
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// ════════════════════════════════════════════════
+// ADMIN LOGIC
+// ════════════════════════════════════════════════
+function initAdminPanel(){
+  updateBadge(); renderDashboard(); renderUsers(); renderComplaints();
+  renderPosterEditor(); renderCeritaEditor(); loadStats();
+}
+
+function showAdmPage(page){
+  document.querySelectorAll('.adm-page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-item-adm').forEach(el=>el.classList.remove('active'));
+  document.getElementById('adm-page-'+page).classList.add('active');
+  const titles={dashboard:'📊 Dashboard',pengguna:'👥 Manajemen Pengguna','pengaduan-adm':'📋 Manajemen Pengaduan','poster-adm':'🖼️ Poster Digital','cerita-adm':'📖 Cerita Nyata','statistik-adm':'📈 Statistik Edukasi'};
+  document.getElementById('adm-page-title').textContent=titles[page]||page;
+  document.querySelectorAll('.nav-item-adm').forEach(el=>{if(el.getAttribute('onclick')&&el.getAttribute('onclick').includes("'"+page+"'"))el.classList.add('active')});
+  closeSidebar();
+  if(page==='dashboard')renderDashboard();
+  if(page==='pengguna')renderUsers();
+  if(page==='pengaduan-adm')renderComplaints();
+  if(page==='poster-adm')renderPosterEditor();
+  if(page==='cerita-adm')renderCeritaEditor();
+  if(page==='statistik-adm')loadStats();
+}
+
+function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('sidebar-overlay-adm').classList.add('open')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay-adm').classList.remove('open')}
+
+function updateBadge(){
+  const b=DB.getComplaints().filter(c=>c.status==='baru').length;
+  const el=document.getElementById('badge-baru');
+  el.textContent=b;el.style.display=b>0?'inline':'none';
+}
+
+function adminLogout(){DB.clearSession();document.getElementById('admin-panel-overlay').style.display='none';showLoginGate()}
+
+function renderDashboard(){
+  const users=DB.getUsers(),complaints=DB.getComplaints();
+  const baru=complaints.filter(c=>c.status==='baru').length;
+  const selesai=complaints.filter(c=>c.status==='selesai').length;
+  document.getElementById('summary-cards').innerHTML=`
+    <div class="sum-card"><div class="sum-icon">👥</div><div class="sum-info"><div class="sum-num">${users.length}</div><div class="sum-lbl">Total Pengguna</div></div></div>
+    <div class="sum-card"><div class="sum-icon">📋</div><div class="sum-info"><div class="sum-num">${complaints.length}</div><div class="sum-lbl">Total Pengaduan</div></div></div>
+    <div class="sum-card"><div class="sum-icon">🆕</div><div class="sum-info"><div class="sum-num">${baru}</div><div class="sum-lbl">Pengaduan Baru</div></div></div>
+    <div class="sum-card"><div class="sum-icon">✅</div><div class="sum-info"><div class="sum-num">${selesai}</div><div class="sum-lbl">Pengaduan Selesai</div></div></div>`;
+  const recent=[...complaints].sort((a,b)=>b.id-a.id).slice(0,8);
+  document.querySelector('#dash-recent-table tbody').innerHTML=recent.length===0
+    ?`<tr class="empty-row"><td colspan="6">Belum ada pengaduan</td></tr>`
+    :recent.map(c=>`<tr><td>${c.nama||'Anonim'}</td><td>${c.kategori}</td><td>${c.lokasi}</td><td>${c.tanggal}</td><td><span class="badge badge-${c.status}">${c.status.toUpperCase()}</span></td><td><div class="td-actions">${statusActions(c)}<button class="btn-danger-adm btn-sm" onclick="deleteComplaint(${c.id})">🗑️</button></div></td></tr>`).join('');
+}
+
+function renderUsers(){
+  const q=(document.getElementById('user-search')?.value||'').toLowerCase();
+  let users=DB.getUsers();
+  if(q)users=users.filter(u=>u.nama.toLowerCase().includes(q)||u.email.toLowerCase().includes(q));
+  document.querySelector('#user-table tbody').innerHTML=users.length===0
+    ?`<tr class="empty-row"><td colspan="7">Tidak ada pengguna ditemukan</td></tr>`
+    :users.map((u,i)=>`<tr><td>${i+1}</td><td><strong>${u.nama}</strong></td><td>${u.email}</td><td>${u.instansi||'-'}</td><td><span class="badge badge-${u.role}">${u.role.toUpperCase()}</span></td><td>${u.tanggal||'-'}</td><td><div class="td-actions"><button class="btn-info-adm btn-sm" onclick="openEditUserModal(${u.id})">✏️</button><button class="btn-warning-adm btn-sm" onclick="toggleRole(${u.id})">${u.role==='admin'?'⬇️':'⬆️'}</button><button class="btn-danger-adm btn-sm" onclick="deleteUser(${u.id})">🗑️</button></div></td></tr>`).join('');
+}
+
+function openAddUserModal(){
+  document.getElementById('user-modal-title').textContent='➕ Tambah Pengguna';
+  ['edit-user-id','edit-user-nama','edit-user-email','edit-user-pass'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('edit-user-role').value='user';
+  document.getElementById('edit-user-instansi').value='';
+  document.getElementById('pass-hint').textContent='(wajib untuk pengguna baru)';
+  openAdmModal('modal-user');
+}
+function openEditUserModal(id){
+  const u=DB.getUserById(id);if(!u)return;
+  document.getElementById('user-modal-title').textContent='✏️ Edit Pengguna';
+  document.getElementById('edit-user-id').value=id;
+  document.getElementById('edit-user-nama').value=u.nama;
+  document.getElementById('edit-user-email').value=u.email;
+  document.getElementById('edit-user-pass').value='';
+  document.getElementById('edit-user-role').value=u.role;
+  document.getElementById('edit-user-instansi').value=u.instansi||'';
+  document.getElementById('pass-hint').textContent='(kosongkan jika tidak diubah)';
+  openAdmModal('modal-user');
+}
+function saveUser(){
+  const id=document.getElementById('edit-user-id').value;
+  const nama=document.getElementById('edit-user-nama').value.trim();
+  const email=document.getElementById('edit-user-email').value.trim();
+  const pass=document.getElementById('edit-user-pass').value;
+  const role=document.getElementById('edit-user-role').value;
+  const instansi=document.getElementById('edit-user-instansi').value;
+  if(!nama||!email){showAdmToast('⚠️ Nama dan email wajib diisi.','error');return}
+  if(id){const d={nama,email,role,instansi};if(pass)d.password=pass;DB.updateUser(parseInt(id),d);showAdmToast('✅ Data pengguna diperbarui.')}
+  else{if(!pass){showAdmToast('⚠️ Kata sandi wajib diisi.','error');return}DB.addUser({nama,email,password:pass,role,instansi});showAdmToast('✅ Pengguna baru ditambahkan.')}
+  closeAdmModal('modal-user');renderUsers();renderDashboard();
+}
+function deleteUser(id){
+  const s=DB.getSession();if(s&&s.id===id){showAdmToast('⚠️ Tidak dapat menghapus akun aktif.','error');return}
+  if(!confirm('Hapus pengguna ini?'))return;
+  DB.deleteUser(id);renderUsers();renderDashboard();showAdmToast('🗑️ Pengguna dihapus.');
+}
+function toggleRole(id){
+  const u=DB.getUserById(id);if(!u)return;
+  const s=DB.getSession();if(s&&s.id===id){showAdmToast('⚠️ Tidak dapat mengubah role akun aktif.','error');return}
+  DB.updateUser(id,{role:u.role==='admin'?'user':'admin'});renderUsers();showAdmToast(`✅ Role ${u.nama} diubah.`);
+}
+
+function renderComplaints(){
+  const fs=document.getElementById('filter-status')?.value||'';
+  const fk=document.getElementById('filter-kategori')?.value||'';
+  const q=(document.getElementById('complaint-search')?.value||'').toLowerCase();
+  let complaints=DB.getComplaints();
+  if(fs)complaints=complaints.filter(c=>c.status===fs);
+  if(fk)complaints=complaints.filter(c=>c.kategori===fk);
+  if(q)complaints=complaints.filter(c=>(c.nama||'').toLowerCase().includes(q)||c.kategori.toLowerCase().includes(q)||c.lokasi.toLowerCase().includes(q)||c.isi.toLowerCase().includes(q));
+  complaints=[...complaints].sort((a,b)=>b.id-a.id);
+  const tbody=document.querySelector('#complaint-table tbody');
+  if(!tbody)return;
+  tbody.innerHTML=complaints.length===0
+    ?`<tr class="empty-row"><td colspan="8">Tidak ada pengaduan ditemukan</td></tr>`
+    :complaints.map(c=>`<tr><td>${c.id}</td><td>${c.nama||'<em style="color:#aaa">Anonim</em>'}</td><td>${c.kategori}</td><td>${c.lokasi}</td><td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${c.isi}">${c.isi.slice(0,50)}...</td><td>${c.tanggal}</td><td><span class="badge badge-${c.status}">${c.status.toUpperCase()}</span></td><td><div class="td-actions"><button class="btn-info-adm btn-sm" onclick="viewComplaint(${c.id})">👁️</button>${statusActions(c)}<button class="btn-danger-adm btn-sm" onclick="deleteComplaint(${c.id})">🗑️</button></div></td></tr>`).join('');
+  updateBadge();
+}
+
+function statusActions(c){
+  let h='';
+  if(c.status==='baru')h+=`<button class="btn-warning-adm btn-sm" onclick="setStatus(${c.id},'diproses')">⚙️</button>`;
+  if(c.status==='diproses')h+=`<button class="btn-success-adm btn-sm" onclick="setStatus(${c.id},'selesai')">✅</button>`;
+  if(c.status!=='baru')h+=`<button class="btn-secondary-adm btn-sm" onclick="setStatus(${c.id},'baru')">↩️</button>`;
+  return h;
+}
+function setStatus(id,status){DB.updateComplaint(id,{status});renderComplaints();renderDashboard();showAdmToast(`✅ Status diubah menjadi ${status}.`)}
+function deleteComplaint(id){if(!confirm('Hapus pengaduan ini?'))return;DB.deleteComplaint(id);renderComplaints();renderDashboard();showAdmToast('🗑️ Pengaduan dihapus.')}
+function viewComplaint(id){
+  const c=DB.getComplaints().find(x=>x.id===id);if(!c)return;
+  document.getElementById('complaint-detail').innerHTML=`<table style="width:100%;border-collapse:collapse;font-size:.92rem;">
+    <tr><td style="padding:.6rem;font-weight:600;color:#888;width:35%;">Pelapor</td><td style="padding:.6rem;">${c.nama||'Anonim'}</td></tr>
+    <tr style="background:#f9f9f9;"><td style="padding:.6rem;font-weight:600;color:#888;">Kontak</td><td style="padding:.6rem;">${c.kontak||'-'}</td></tr>
+    <tr><td style="padding:.6rem;font-weight:600;color:#888;">Kategori</td><td style="padding:.6rem;">${c.kategori}</td></tr>
+    <tr style="background:#f9f9f9;"><td style="padding:.6rem;font-weight:600;color:#888;">Lokasi</td><td style="padding:.6rem;">${c.lokasi}</td></tr>
+    <tr><td style="padding:.6rem;font-weight:600;color:#888;">Tanggal</td><td style="padding:.6rem;">${c.tanggal}</td></tr>
+    <tr style="background:#f9f9f9;"><td style="padding:.6rem;font-weight:600;color:#888;">Status</td><td style="padding:.6rem;"><span class="badge badge-${c.status}">${c.status.toUpperCase()}</span></td></tr>
+    <tr><td style="padding:.6rem;font-weight:600;color:#888;vertical-align:top;">Deskripsi</td><td style="padding:.6rem;line-height:1.7;">${c.isi}</td></tr>
+  </table><div style="display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap;">${statusActions(c)}</div>`;
+  openAdmModal('modal-complaint-view');
+}
+
+function renderPosterEditor(){
+  const c=DB.getContent();
+  document.getElementById('poster-editor').innerHTML=(c.posters||[]).map(p=>`
+    <div class="content-poster-card">
+      <div class="cpc-preview"><div class="cpc-icon">${p.icon}</div><div class="cpc-title">${p.title}</div></div>
+      <p style="font-size:.82rem;color:#888;margin-bottom:1rem;line-height:1.5;">${p.text.slice(0,60)}...</p>
+      <button class="btn-primary btn-sm" style="width:100%;" onclick="openPosterModal(${p.id})">✏️ Edit Poster</button>
+    </div>`).join('');
+}
+function openPosterModal(id){
+  const c=DB.getContent();const p=c.posters.find(x=>x.id===id);if(!p)return;
+  document.getElementById('poster-id').value=id;
+  document.getElementById('poster-icon').value=p.icon;
+  document.getElementById('poster-title-input').value=p.title;
+  document.getElementById('poster-text-input').value=p.text;
+  openAdmModal('modal-poster');
+}
+function savePoster(){
+  const id=parseInt(document.getElementById('poster-id').value);
+  const icon=document.getElementById('poster-icon').value.trim();
+  const title=document.getElementById('poster-title-input').value.trim();
+  const text=document.getElementById('poster-text-input').value.trim();
+  if(!title||!text){showAdmToast('⚠️ Judul dan teks wajib diisi.','error');return}
+  const c=DB.getContent();c.posters=c.posters.map(p=>p.id===id?{...p,icon:icon||p.icon,title,text}:p);
+  DB.saveContent(c);closeAdmModal('modal-poster');renderPosterEditor();renderPosters();showAdmToast('✅ Poster diperbarui!');
+}
+
+function renderCeritaEditor(){
+  const c=DB.getContent();
+  document.getElementById('cerita-editor').innerHTML=(c.stories||[]).map(s=>`
+    <div class="story-edit-card">
+      <div class="sec-header">
+        <div class="sec-avatar-sm">${s.avatar}</div>
+        <div class="sec-info"><div class="sn">${s.nama}</div><div class="sl">${s.label}</div></div>
+        <button class="btn-primary btn-sm" style="margin-left:auto;" onclick="openCeritaModal(${s.id})">✏️ Edit</button>
+      </div>
+      <p style="font-size:.85rem;color:#777;font-style:italic;line-height:1.6;">${s.isi.slice(0,120)}...</p>
+    </div>`).join('');
+}
+function openCeritaModal(id){
+  const c=DB.getContent();const s=c.stories.find(x=>x.id===id);if(!s)return;
+  document.getElementById('cerita-id').value=id;
+  document.getElementById('cerita-nama').value=s.nama;
+  document.getElementById('cerita-label').value=s.label;
+  document.getElementById('cerita-avatar').value=s.avatar;
+  document.getElementById('cerita-warna').value=s.warna;
+  document.getElementById('cerita-isi').value=s.isi;
+  openAdmModal('modal-cerita');
+}
+function saveCerita(){
+  const id=parseInt(document.getElementById('cerita-id').value);
+  const nama=document.getElementById('cerita-nama').value.trim();
+  const label=document.getElementById('cerita-label').value.trim();
+  const avatar=document.getElementById('cerita-avatar').value.trim();
+  const warna=document.getElementById('cerita-warna').value;
+  const isi=document.getElementById('cerita-isi').value.trim();
+  if(!nama||!isi){showAdmToast('⚠️ Nama dan isi cerita wajib diisi.','error');return}
+  const c=DB.getContent();c.stories=c.stories.map(s=>s.id===id?{...s,nama,label,avatar:avatar||s.avatar,warna,isi}:s);
+  DB.saveContent(c);closeAdmModal('modal-cerita');renderCeritaEditor();renderStories();showAdmToast('✅ Cerita diperbarui!');
+}
+
+function loadStats(){
+  const c=DB.getContent();const st=c.stats||{};
+  document.getElementById('adm-st-pengguna').value=st.pengguna||'';
+  document.getElementById('adm-st-perokok').value=st.perokok||'';
+  document.getElementById('adm-st-kematian').value=st.kematian||'';
+  document.getElementById('adm-st-anak').value=st.perokokAnak||'';
+}
+function saveStats(){
+  const c=DB.getContent();
+  c.stats={pengguna:document.getElementById('adm-st-pengguna').value.trim(),perokok:document.getElementById('adm-st-perokok').value.trim(),kematian:document.getElementById('adm-st-kematian').value.trim(),perokokAnak:document.getElementById('adm-st-anak').value.trim()};
+  DB.saveContent(c);renderStats();showAdmToast('✅ Statistik edukasi diperbarui!');
+}
+
+function handleAdmSearch(){
+  const q=document.getElementById('adm-search').value.toLowerCase();
+  if(!q)return;
+  showAdmPage('pengaduan-adm');
+  const el=document.getElementById('complaint-search');if(el){el.value=q;renderComplaints();}
+}
+
+function openAdmModal(id){document.getElementById(id).classList.add('active')}
+function closeAdmModal(id){document.getElementById(id).classList.remove('active')}
+document.querySelectorAll('.modal-overlay-adm').forEach(el=>el.addEventListener('click',function(e){if(e.target===this)closeAdmModal(this.id)}));
+
+function showAdmToast(msg,type='success'){
+  const t=document.getElementById('adm-toast');
+  t.textContent=msg;t.className='toast-adm'+(type==='error'?' error':'');
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);
+}
+</script>
+</body>
+</html>
